@@ -8,7 +8,9 @@ pydantic-settings>=2.1.0
 email-validator>=2.1.0
 
 # Banco de dados
-sqlalchemy>=2.0.25
+# [asyncio] garante o greenlet exigido pelo SQLAlchemy async (sem ele a app e
+# os testes nem carregam).
+sqlalchemy[asyncio]>=2.0.25
 asyncpg>=0.29.0
 psycopg2-binary>=2.9.11
 alembic>=1.13.0
